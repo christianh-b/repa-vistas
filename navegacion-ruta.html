@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>REPA Rider — Navegación en Ruta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body class="mobile-view-page">
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="app-header">
+      <div class="app-header__left">
+        <a href="mis-recorridos.html" class="icon-btn icon-btn--back" aria-label="Volver a Mis Recorridos">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </a>
+        <div class="brand-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13" rx="2"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <span>REPA</span>
+        </div>
+        <h1 class="header-title">Navegación Ruta</h1>
+      </div>
+
+      <div class="app-header__right">
+        <div class="avatar avatar--sm" title="Mateo Fernández">
+          <div class="avatar__circle">
+            <svg viewBox="0 0 40 40" width="34" height="34" aria-label="Avatar de Mateo">
+              <rect width="40" height="40" fill="#dbe4f7"/>
+              <circle cx="20" cy="15.5" r="6.5" fill="#7c503a"/>
+              <path d="M13 13.5c1-4 4-6.5 7-6.5s6 2.5 7 6.5c-2.5-1.5-11.5-1.5-14 0z" fill="#1e293b"/>
+              <path d="M9 36c1.5-7 6-10.5 11-10.5S29.5 29 31 36" fill="#0f172a"/>
+              <path d="M14 14.5h12" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="avatar__status" aria-label="En línea"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Bleed Map Navigation Viewport -->
+    <main class="nav-viewport">
+      <!-- Stylized OSM Vector Map Canvas -->
+      <div class="nav-map-layer" id="osm-map-container">
+        <div class="nav-map-grid"></div>
+        <svg class="nav-map-svg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-label="Mapa de navegación Av. Santa Fe y Parque Las Heras">
+          <!-- Water stream -->
+          <path d="M-20 185 C80 205, 200 165, 420 195" fill="none" stroke="#aad3df" stroke-width="22"/>
+          <path d="M-20 185 C80 205, 200 165, 420 195" fill="none" stroke="#b5d6e4" stroke-width="16"/>
+          <!-- Parks -->
+          <rect x="155" y="235" width="132" height="110" rx="16" fill="#cdebb0"/>
+          <rect x="28" y="375" width="95" height="75" rx="10" fill="#d2edb6"/>
+          <text x="172" y="290" fill="#5e8245" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">Parque Las Heras</text>
+          <!-- Avenues -->
+          <path d="M-10 490 L410 470" fill="none" stroke="#ffffff" stroke-width="16"/>
+          <path d="M-10 490 L410 470" fill="none" stroke="#ffd199" stroke-width="10"/>
+          <path d="M-10 320 L410 300" fill="none" stroke="#ffffff" stroke-width="14"/>
+          <path d="M-10 320 L410 300" fill="none" stroke="#ffea88" stroke-width="8"/>
+          <path d="M110 -10 L150 820" fill="none" stroke="#ffffff" stroke-width="14"/>
+          <path d="M110 -10 L150 820" fill="none" stroke="#ffea88" stroke-width="8"/>
+          <path d="M270 -10 L250 820" fill="none" stroke="#ffffff" stroke-width="14"/>
+          <path d="M270 -10 L250 820" fill="none" stroke="#ffea88" stroke-width="8"/>
+          <!-- Active corridor street -->
+          <path d="M125 540 L175 420 L260 410 L275 235 L288 210" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M125 540 L175 420 L260 410 L275 235 L288 210" fill="none" stroke="#fcd6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Street labels -->
+          <text x="155" y="425" fill="#475569" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" transform="rotate(-70 155 425)">Av. Santa Fe</text>
+          <text x="202" y="472" fill="#475569" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="700" transform="rotate(-3 202 472)">Av. Coronel Díaz</text>
+        </svg>
+
+        <!-- Glowing Navigation Route Polyline -->
+        <svg class="nav-route-svg" viewBox="0 0 390 760" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="route-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#003fb1" flood-opacity="0.35"/>
+            </filter>
+            <linearGradient id="route-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1a56db"/>
+              <stop offset="60%" stop-color="#1a56db"/>
+              <stop offset="100%" stop-color="#006c49"/>
+            </linearGradient>
+          </defs>
+          <!-- Past breadcrumb -->
+          <path d="M 94 505 L 125 410" fill="none" stroke="#737686" stroke-width="5" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.55"/>
+          <!-- Soft glow trail -->
+          <path d="M 125 410 L 172 390 L 254 382 L 270 250 L 280 218" fill="none" stroke="#1a56db" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+          <!-- Crisp active route -->
+          <path d="M 125 410 L 172 390 L 254 382 L 270 250 L 280 218" fill="none" stroke="url(#route-grad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#route-glow)"/>
+        </svg>
+      </div>
+
+      <!-- Pin: Destination Stop #1 -->
+      <div class="map-pin map-pin--dest1">
+        <div class="map-pin__tag anim-bounce">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 3v18h2v-7h12l-2.5-4.5L19 5H7V3H5z"/>
+          </svg>
+          <span id="pin-stop-label">PARADA #1</span>
+        </div>
+        <div class="map-pin__circle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <polyline points="3.29 7 12 12 20.71 7"/>
+            <line x1="12" y1="22" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div class="map-pin__shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Pin: Upcoming Stop #2 -->
+      <div class="map-pin map-pin--dest2">
+        <div class="map-pin__tag map-pin__tag--secondary">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.3" aria-hidden="true">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+            <line x1="4" y1="22" x2="4" y2="15"/>
+          </svg>
+          <span id="pin-next-label">PARADA #2</span>
+        </div>
+        <div class="map-pin__circle map-pin__circle--sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+          </svg>
+        </div>
+        <div class="map-pin__shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Rider GPS Radar Marker -->
+      <div class="rider-puck" id="rider-marker" aria-label="Tu ubicación GPS actual, precisión 3 metros">
+        <div class="rider-puck__gps-pill">
+          <span class="chip__dot anim-pulse" style="background-color:var(--color-secondary-fixed);width:6px;height:6px;" aria-hidden="true"></span>
+          <span>GPS Alta Precisión • 3m</span>
+        </div>
+        <span class="rider-puck__ping anim-ping" aria-hidden="true"></span>
+        <span class="rider-puck__halo" aria-hidden="true"></span>
+        <div class="rider-puck__core">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- FLOATING TOP HUD: Turn-by-Turn Guidance -->
+      <section class="nav-hud" aria-label="Indicaciones de giro">
+        <div class="nav-hud__top">
+          <div class="nav-hud__turn-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 14 20 9 15 4"/>
+              <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+            </svg>
+          </div>
+          <div class="nav-hud__copy">
+            <div class="nav-hud__dist-row">
+              <span id="hud-dist" class="nav-hud__dist">En 150 m</span>
+              <span id="hud-next" class="nav-hud__next">Luego recto</span>
+            </div>
+            <p id="hud-street" class="nav-hud__street truncate">Doblar a la derecha en Av. Coronel Díaz</p>
+          </div>
+          <button type="button" id="audio-toggle-btn" class="nav-hud__audio" aria-label="Silenciar instrucciones de voz" aria-pressed="false">
+            <svg id="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="icon-sound-off" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="nav-hud__stats">
+          <div class="nav-hud__stat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary-container)" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l2 2"/>
+              <path d="M5 3 2 6"/>
+              <path d="m22 6-3-3"/>
+            </svg>
+            <strong id="hud-minutes">6 min</strong>
+          </div>
+          <span class="nav-hud__dot" aria-hidden="true"></span>
+          <div class="nav-hud__stat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-fixed)" stroke-width="2.1" aria-hidden="true">
+              <path d="M21 6H3"/>
+              <path d="M21 18H3"/>
+              <path d="M6 6v4"/>
+              <path d="M10 6v6"/>
+              <path d="M14 6v4"/>
+              <path d="M18 6v6"/>
+            </svg>
+            <strong id="hud-km">1.4 km</strong>
+          </div>
+          <span class="nav-hud__dot" aria-hidden="true"></span>
+          <div class="nav-hud__stat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-outline-variant)" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>ETA: <strong id="hud-eta">10:18 AM</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLOATING RIGHT CONTROLS -->
+      <div class="nav-right-controls">
+        <button type="button" id="recenter-btn" class="map-pill-btn" title="Centrar ubicación">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3"/>
+            <path d="M12 19v3"/>
+            <path d="M2 12h3"/>
+            <path d="M19 12h3"/>
+            <circle cx="12" cy="12" r="7"/>
+          </svg>
+          <span>Recentrar</span>
+        </button>
+        <button type="button" class="map-circle-btn" data-open-dialog="incident-dialog" aria-label="Reportar incidente de tránsito" title="Reportar incidente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- FLOATING BOTTOM OPERATIONAL CARD -->
+      <section class="nav-bottom-sheet" aria-label="Detalle de parada actual">
+        <div class="nav-sheet__badges">
+          <span class="chip chip--active">
+            <span class="chip__dot chip__dot--secondary anim-pulse" aria-hidden="true"></span>
+            <span id="sheet-stop-badge">PARADA 1 DE 18</span>
+          </span>
+          <div class="nav-sheet__badges-right">
+            <span class="chip chip--success-soft">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span id="sheet-payment">Pagado Online</span>
+            </span>
+            <span id="sheet-code" class="chip chip--neutral">#9082</span>
+          </div>
+        </div>
+
+        <div class="nav-sheet__customer">
+          <div style="min-width:0;flex:1;">
+            <h2 id="sheet-address" class="t-headline-md truncate" style="font-weight:800;">Av. Santa Fe 3240, 4° B</h2>
+            <p class="t-body-md" style="color:var(--color-on-surface-variant);margin-top:2px;font-weight:500;">
+              <span id="sheet-customer">Martín Giménez</span> • <strong id="sheet-weight" style="color:var(--color-on-surface);">1.8 kg</strong>
+            </p>
+          </div>
+          <div class="nav-sheet__actions">
+            <a id="sheet-call-link" href="tel:+5491123456789" class="circle-action-btn circle-action-btn--call" aria-label="Llamar al cliente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </a>
+            <a id="sheet-wa-link" href="https://wa.me/5491123456789" target="_blank" rel="noreferrer" class="circle-action-btn circle-action-btn--chat" aria-label="Enviar WhatsApp al cliente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <line x1="8" y1="9" x2="16" y2="9"/>
+                <line x1="8" y1="13" x2="13" y2="13"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <details class="delivery-details">
+          <summary>
+            <span class="delivery-details__summary-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-tertiary-container)" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Detalle e Instrucciones de entrega</span>
+            </span>
+            <svg class="delivery-details__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="delivery-details__content">
+            <p><strong>Instrucción:</strong> <span id="sheet-instructions">Tocar timbre 4B, dejar en portería con guardia si no responde.</span></p>
+            <p><strong>Contenido:</strong> <span id="sheet-packages">Repuesto electrónico frágil • Bulto 1 de 1</span></p>
+          </div>
+        </details>
+
+        <button type="button" id="arrival-btn" class="btn btn--secondary btn--giant btn--pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>LLEGUÉ AL DESTINO</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Dialog: Reportar Incidente de Tránsito -->
+  <dialog id="incident-dialog" class="repa-dialog" closedby="any" aria-labelledby="incident-title">
+    <div class="repa-dialog__header">
+      <h1 id="incident-title" class="repa-dialog__title">Reportar incidente en ruta</h1>
+      <form method="dialog">
+        <button type="submit" class="repa-dialog__close" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </form>
+    </div>
+    <form id="incident-form">
+      <div class="repa-dialog__body">
+        <p class="t-body-sm" style="color:var(--color-on-surface-variant);">Seleccioná el motivo para recalcular la ruta más rápida:</p>
+        <div class="reason-list">
+          <label class="reason-option">
+            <input type="radio" name="incident" value="Corte de calle" checked>
+            <span>Corte de calle / obra en calzada</span>
+          </label>
+          <label class="reason-option">
+            <input type="radio" name="incident" value="Tránsito pesado">
+            <span>Tránsito detenido o embotellamiento</span>
+          </label>
+          <label class="reason-option">
+            <input type="radio" name="incident" value="Clima adverso">
+            <span>Aniego o peligro en la vía</span>
+          </label>
+        </div>
+      </div>
+      <div class="repa-dialog__footer">
+        <button type="button" class="btn btn--soft btn--sm" onclick="document.getElementById('incident-dialog').close('cancel')">Cancelar</button>
+        <button type="submit" class="btn btn--primary btn--sm" autofocus>Recalcular ruta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navegacion-ruta.js"></script>
+</body>
+</html>

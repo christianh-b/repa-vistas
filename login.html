@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bienvenido a REPA — Login Rider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body class="mobile-view-page">
+  <div class="app-shell app-shell--white">
+    <main class="login-main">
+      <div class="login-center">
+        <!-- Brand Header -->
+        <header class="login-brand">
+          <div class="login-brand__icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5.5" cy="17.5" r="2.75"/>
+              <circle cx="18.5" cy="17.5" r="2.75"/>
+              <path d="M14.5 6.5h2.5l2.5 7"/>
+              <path d="M8.5 17.5H15l-1.8-6.2H7.2a2.7 2.7 0 0 0-2.7 2.7v.7"/>
+              <path d="M11.5 6.5h3"/>
+              <path d="M6.5 11.3V9.5h3"/>
+            </svg>
+          </div>
+          <div class="login-brand__dot-pill" aria-hidden="true">
+            <span class="login-brand__dot"></span>
+          </div>
+          <h1 class="login-brand__title">Bienvenido a REPA</h1>
+        </header>
+
+        <!-- Clean Login Form -->
+        <form id="rider-login-form" class="login-form" novalidate>
+          <!-- Email Field -->
+          <div class="form-field">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="input-control"
+                required
+                autocomplete="username"
+                spellcheck="false"
+                enterkeyhint="next"
+                placeholder="repartidor@ejemplo.com"
+                data-error="email-error"
+              >
+            </div>
+            <div id="email-error" class="field-error">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>Ingresá un correo válido (ej. repartidor@ejemplo.com).</span>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-field">
+            <label for="password" class="form-label">Contraseña</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="input-control input-control--password"
+                required
+                minlength="4"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                placeholder="••••••••"
+                data-error="password-error"
+              >
+              <button
+                type="button"
+                id="toggle-password"
+                class="input-toggle"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                <svg id="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="icon-eye-off" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                  <line x1="2" y1="2" x2="22" y2="22"/>
+                </svg>
+              </button>
+            </div>
+            <div id="password-error" class="field-error">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>Ingresá tu contraseña (mínimo 4 caracteres).</span>
+            </div>
+            <div class="login-forgot">
+              <button type="button" class="login-forgot__btn" data-open-dialog="recover-dialog">
+                ¿Olvidaste tu contraseña?
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Submit CTA -->
+          <button type="submit" id="login-btn" class="btn btn--primary login-submit">
+            <span id="btn-text">INGRESAR</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Minimalist Footer -->
+      <footer class="login-footer">
+        <button type="button" class="login-support-btn" data-open-dialog="support-dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#003fb1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+          </svg>
+          <span>¿Necesitás ayuda? Contactar a Soporte</span>
+        </button>
+        <p class="login-version">REPA Rider v4.18.2 • Entregas Seguras</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Native Dialog: Recuperar Contraseña -->
+  <dialog id="recover-dialog" class="repa-dialog" closedby="any" aria-labelledby="recover-title">
+    <div class="repa-dialog__header">
+      <h1 id="recover-title" class="repa-dialog__title">Recuperar contraseña</h1>
+      <form method="dialog">
+        <button type="submit" class="repa-dialog__close" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </form>
+    </div>
+    <form id="recover-form">
+      <div class="repa-dialog__body">
+        <p class="t-body-md" style="color:var(--color-on-surface-variant);">
+          Ingresá el correo vinculado a tu cuenta de repartidor y te enviaremos un enlace de restablecimiento.
+        </p>
+        <div class="form-field">
+          <label for="recover-email" class="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            id="recover-email"
+            class="dni-input"
+            required
+            autocomplete="email"
+            placeholder="repartidor@ejemplo.com"
+            autofocus
+          >
+        </div>
+      </div>
+      <div class="repa-dialog__footer">
+        <button type="button" class="btn btn--soft btn--sm" onclick="document.getElementById('recover-dialog').close('cancel')">Cancelar</button>
+        <button type="submit" class="btn btn--primary btn--sm">Enviar enlace</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: Contactar Soporte -->
+  <dialog id="support-dialog" class="repa-dialog" closedby="any" aria-labelledby="support-title">
+    <div class="repa-dialog__header">
+      <h1 id="support-title" class="repa-dialog__title">Soporte REPA Rider</h1>
+      <form method="dialog">
+        <button type="submit" class="repa-dialog__close" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="repa-dialog__body">
+      <p class="t-body-md" style="color:var(--color-on-surface-variant);">
+        Mesa operativa disponible todos los días de 07:00 a 23:00 hs para asistencia con ingresos, rutas y entregas.
+      </p>
+      <div class="option-row" style="background:var(--color-surface-low);">
+        <div>
+          <p class="t-label-md">Línea directa Riders</p>
+          <p class="t-body-sm" style="color:var(--color-on-surface-variant);">0800-345-REPA (7372)</p>
+        </div>
+        <a class="btn btn--secondary btn--sm" href="tel:+548003457372">Llamar</a>
+      </div>
+    </div>
+    <div class="repa-dialog__footer">
+      <button type="button" class="btn btn--soft btn--sm" onclick="document.getElementById('support-dialog').close('close')">Cerrar</button>
+      <button type="button" id="support-ticket-btn" class="btn btn--primary btn--sm" autofocus>Abrir chat operativo</button>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

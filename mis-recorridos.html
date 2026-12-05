@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>REPA Rider — Mis Recorridos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body class="mobile-view-page">
+  <div class="app-shell">
+    <!-- Sticky Frosted Header -->
+    <header class="app-header">
+      <div class="app-header__left">
+        <a href="index.html" class="brand-lockup" aria-label="Inicio REPA Rider">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5.5" cy="17.5" r="2.75"/>
+              <circle cx="18.5" cy="17.5" r="2.75"/>
+              <path d="M14.5 6.5h2.5l2.5 7"/>
+              <path d="M8.5 17.5H15l-1.8-6.2H7.2a2.7 2.7 0 0 0-2.7 2.7v.7"/>
+              <path d="M11.5 6.5h3"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">REPA</span>
+          <span class="rider-tag">Rider</span>
+        </a>
+      </div>
+      <div class="app-header__right">
+        <div class="avatar avatar--sm" title="Mateo Fernández">
+          <div class="avatar__circle" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#ffffff;">
+            <svg viewBox="0 0 40 40" width="34" height="34" aria-label="Avatar de Mateo">
+              <rect width="40" height="40" fill="#dbe4f7"/>
+              <circle cx="20" cy="15.5" r="6.5" fill="#7c503a"/>
+              <path d="M13 13.5c1-4 4-6.5 7-6.5s6 2.5 7 6.5c-2.5-1.5-11.5-1.5-14 0z" fill="#1e293b"/>
+              <path d="M9 36c1.5-7 6-10.5 11-10.5S29.5 29 31 36" fill="#0f172a"/>
+              <path d="M14 14.5h12" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="avatar__status" aria-label="En línea"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scroll Content -->
+    <main class="routes-main">
+      <!-- PANEL: RUTAS (Principal) -->
+      <div class="tab-panel" data-panel="rutas" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Greeting & Status Badge -->
+        <section class="greeting-row" aria-label="Estado del repartidor">
+          <div>
+            <h1 class="t-headline-md" style="font-weight:800;">Hola, Mateo 👋</h1>
+            <div class="greeting-meta">
+              <span class="greeting-meta__item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                  <path d="M16 16h5v5"/>
+                </svg>
+                Sincronizado
+              </span>
+              <span aria-hidden="true">•</span>
+              <span class="greeting-meta__item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="4" width="12" height="18" rx="2"/>
+                  <line x1="10" y1="2" x2="14" y2="2"/>
+                  <rect x="8.5" y="9" width="7" height="10" rx="1" fill="currentColor" stroke="none"/>
+                </svg>
+                88%
+              </span>
+            </div>
+          </div>
+          <div class="chip chip--active">
+            <span class="chip__dot chip__dot--secondary anim-pulse" aria-hidden="true"></span>
+            <span>Turno Mañana • Activo</span>
+          </div>
+        </section>
+
+        <!-- Route Progress Card -->
+        <section class="surface-card progress-card" aria-label="Progreso de la jornada">
+          <div class="progress-card__top">
+            <div class="progress-card__title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="3" width="15" height="13" rx="2"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <span>Progreso de la jornada</span>
+            </div>
+            <span id="progress-pct" class="chip chip--primary-soft">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Porcentaje de entregas completadas">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="progress-card__foot">
+            <span id="progress-completed" style="font-weight:600;">0 de 18 entregas completadas</span>
+            <span id="progress-remaining" style="font-weight:700;color:var(--color-secondary);">18 pendientes</span>
+          </div>
+        </section>
+
+        <!-- Key Metrics Bento Grid -->
+        <section class="metrics-bento" aria-label="Métricas del recorrido">
+          <div class="metric-cell">
+            <span class="metric-cell__label">Paquetes</span>
+            <span class="metric-cell__val">18</span>
+            <span class="metric-cell__sub">unidades</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__label">Estimado</span>
+            <span class="metric-cell__val metric-cell__val--green">$14.200</span>
+            <span class="metric-cell__sub metric-cell__sub--green">+12% tarifa</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__label">Distancia</span>
+            <span class="metric-cell__val">24.5</span>
+            <span class="metric-cell__sub">km total</span>
+          </div>
+        </section>
+
+        <!-- Visual View Switcher (Lista / Mapa OSM) -->
+        <section class="map-toggle-card" aria-label="Modo de visualización del recorrido">
+          <div class="map-toggle-bar">
+            <div class="map-toggle-bar__title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                <line x1="8" y1="2" x2="8" y2="18"/>
+                <line x1="16" y1="6" x2="16" y2="22"/>
+              </svg>
+              <span>Vista de Recorrido</span>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Cambiar entre Lista y Mapa OSM">
+              <button type="button" id="view-list-btn" class="segmented-control__btn is-active" aria-pressed="true">Lista</button>
+              <button type="button" id="view-map-btn" class="segmented-control__btn" aria-pressed="false">Mapa OSM</button>
+            </div>
+          </div>
+
+          <div id="map-preview-container" class="osm-preview" hidden>
+            <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;" aria-label="Vista previa de ruta en mapa OpenStreetMap">
+              <defs>
+                <pattern id="osm-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d8ded8" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="#f1eee8"/>
+              <rect width="100%" height="100%" fill="url(#osm-grid)"/>
+              <rect x="195" y="128" width="66" height="50" rx="8" fill="#d3ecc0"/>
+              <path d="M -10 60 Q 80 80, 180 50 T 410 70" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+              <path d="M -10 60 Q 80 80, 180 50 T 410 70" fill="none" stroke="#fed480" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 120 -10 L 140 230" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 120 -10 L 140 230" fill="none" stroke="#ffc58a" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 250 -10 L 270 230" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 250 -10 L 270 230" fill="none" stroke="#ffc58a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 50 180 C 100 160, 130 110, 150 90 C 200 40, 260 80, 280 120 C 310 180, 360 140, 380 130" fill="none" stroke="#1a56db" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+              <circle cx="50" cy="180" r="8" fill="#006c49" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="150" cy="90" r="8" fill="#1a56db" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="280" cy="120" r="7" fill="#694100" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="380" cy="130" r="7" fill="#694100" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+            <div class="osm-preview__badge">
+              <span class="chip__dot chip__dot--secondary anim-pulse" aria-hidden="true"></span>
+              <span>Palermo Chico • 18 paradas</span>
+            </div>
+            <div class="osm-attribution">
+              © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors
+            </div>
+          </div>
+        </section>
+
+        <!-- Stops Sequence List -->
+        <section class="stops-section" aria-label="Secuencia de paradas del día">
+          <div class="stops-header">
+            <div class="stops-header__left">
+              <h2 class="t-headline-sm">Recorrido del día</h2>
+              <span class="chip chip--neutral">18 paradas</span>
+            </div>
+            <span class="t-label-sm" style="color:var(--color-on-surface-variant);">Orden secuencial</span>
+          </div>
+
+          <!-- Hub Origen -->
+          <div class="stop-card stop-card--hub">
+            <div class="stop-card__left">
+              <div class="stop-badge stop-badge--hub" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
+                  <path d="M6 18h12"/>
+                  <path d="M6 14h12"/>
+                </svg>
+              </div>
+              <div class="stop-card__info">
+                <div class="stop-card__title-row">
+                  <span class="t-label-sm" style="color:var(--color-secondary);text-transform:uppercase;font-weight:800;">Hub Origen</span>
+                  <span class="t-body-sm" style="color:var(--color-on-surface-variant);">• Carga lista</span>
+                </div>
+                <span class="stop-card__name">Hub REPA Palermo</span>
+                <span class="stop-card__addr">Honduras 5120</span>
+              </div>
+            </div>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Carga verificada">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+
+          <!-- Stop #1 -->
+          <article class="stop-card stop-card--next stop-card--clickable" data-stop-card="1" tabindex="0" role="button" aria-label="Ir a Parada 1, Tienda Gourmet BA">
+            <div class="stop-card__left">
+              <div class="stop-badge stop-badge--primary">#1</div>
+              <div class="stop-card__info">
+                <div class="stop-card__title-row">
+                  <span class="stop-card__name">Tienda Gourmet BA</span>
+                  <span class="stop-pill-sm stop-pill-sm--primary">Próxima</span>
+                </div>
+                <span class="stop-card__addr">Av. Santa Fe 3240, 4° B</span>
+              </div>
+            </div>
+            <div class="stop-card__right">
+              <span class="t-label-sm" style="color:var(--color-secondary);font-weight:700;">Online OK</span>
+              <span class="t-body-sm" style="color:var(--color-on-surface-variant);">10:00 - 10:45</span>
+            </div>
+          </article>
+
+          <!-- Stop #2 -->
+          <article class="stop-card stop-card--clickable" data-stop-card="2" tabindex="0" role="button" aria-label="Ir a Parada 2, Librería y Deco Sur">
+            <div class="stop-card__left">
+              <div class="stop-badge stop-badge--neutral">#2</div>
+              <div class="stop-card__info">
+                <div class="stop-card__title-row">
+                  <span class="stop-card__name">Librería &amp; Deco Sur</span>
+                  <span class="stop-pill-sm stop-pill-sm--muted">En espera</span>
+                </div>
+                <span class="stop-card__addr">Thames 1820</span>
+              </div>
+            </div>
+            <div class="stop-card__right">
+              <span class="t-label-sm" style="color:var(--color-primary);font-weight:700;">Cobro al entregar</span>
+              <span class="t-body-sm" style="color:var(--color-on-surface-variant);">1.4 km de #1</span>
+            </div>
+          </article>
+
+          <!-- Stop #3 -->
+          <article class="stop-card stop-card--clickable" data-stop-card="3" tabindex="0" role="button" aria-label="Ir a Parada 3, Café y Roasters">
+            <div class="stop-card__left">
+              <div class="stop-badge stop-badge--neutral">#3</div>
+              <div class="stop-card__info">
+                <div class="stop-card__title-row">
+                  <span class="stop-card__name">Café &amp; Roasters</span>
+                  <span class="stop-pill-sm stop-pill-sm--muted">En espera</span>
+                </div>
+                <span class="stop-card__addr">Gurruchaga 1450</span>
+              </div>
+            </div>
+            <div class="stop-card__right">
+              <span class="t-label-sm" style="color:var(--color-secondary);font-weight:700;">Online OK</span>
+              <span class="t-body-sm" style="color:var(--color-on-surface-variant);">800 m de #2</span>
+            </div>
+          </article>
+
+          <!-- Expandable +15 stops -->
+          <button type="button" id="toggle-extra-stops" class="stop-card more-stops-btn" aria-expanded="false" aria-controls="extra-stops-list">
+            <div class="stop-card__left">
+              <div class="stop-badge stop-badge--more">+15</div>
+              <div class="stop-card__info">
+                <span class="stop-card__name" style="font-size:13px;">15 entregas más en secuencia</span>
+                <span class="stop-card__addr">Recoleta (8) • Belgrano (7)</span>
+              </div>
+            </div>
+            <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-surface-variant)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div id="extra-stops-list" class="extra-stops-list" hidden></div>
+        </section>
+
+        <!-- Giant Thumb-Zone Sticky CTA -->
+        <div class="start-route-wrap">
+          <div class="start-route-shell">
+            <button type="button" id="start-route-btn" class="btn btn--primary-container btn--giant btn--pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              <span id="start-route-label" style="text-transform:uppercase;">Iniciar Recorrido (18 entregas)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: HISTORIAL -->
+      <section class="tab-panel" data-panel="historial" hidden style="display:flex;flex-direction:column;gap:12px;">
+        <h2 class="t-headline-md">Historial del turno</h2>
+        <div id="history-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <!-- PANEL: PERFIL -->
+      <section class="tab-panel" data-panel="perfil" hidden style="display:flex;flex-direction:column;gap:14px;">
+        <div class="surface-card" style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar avatar--lg">
+            <div class="avatar__circle" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;font-size:18px;">MF</div>
+            <span class="avatar__status"></span>
+          </div>
+          <div>
+            <h2 class="t-headline-sm">Mateo Fernández</h2>
+            <p class="t-body-sm" style="color:var(--color-on-surface-variant);">Moto eléctrica • Patente A184KLM</p>
+            <span class="chip chip--success-soft" style="margin-top:6px;">★ 4.94 • Rider verificado</span>
+          </div>
+        </div>
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:10px;">
+          <h3 class="t-label-md">Acciones de sesión</h3>
+          <button type="button" id="reset-demo-btn" class="btn btn--soft btn--md">Reiniciar progreso del turno</button>
+          <a href="login.html" class="btn btn--ghost btn--md" style="color:var(--color-error);">Cerrar sesión</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <div class="bottom-nav__list">
+        <button type="button" class="bottom-nav__item is-active" data-tab="rutas" aria-current="page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="19" r="2.5"/>
+            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>
+            <circle cx="18" cy="5" r="2.5"/>
+          </svg>
+          <span>Rutas</span>
+        </button>
+
+        <a href="navegacion-ruta.html" class="bottom-nav__item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+          </svg>
+          <span>En curso</span>
+        </a>
+
+        <button type="button" class="bottom-nav__item" data-tab="historial">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M12 7v5l4 2"/>
+          </svg>
+          <span>Historial</span>
+        </button>
+
+        <button type="button" class="bottom-nav__item" data-tab="perfil">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Perfil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/mis-recorridos.js"></script>
+</body>
+</html>
